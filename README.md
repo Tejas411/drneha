@@ -43,7 +43,7 @@ These are intentionally left as honest placeholders rather than invented — sea
 To keep the site fast, **manually resize and compress every image before adding it** — there's no build tool doing this automatically. `process-images.ps1` in this folder is the PowerShell script used to generate everything in `img/` from the original, unprocessed source photos in `assets/` (`assets/drneha-image.jpeg`, `assets/drneha-operating-gallery1.jpg`, `assets/drneha-operating-gallery2.jpg`) — drop new/replacement source photos into `assets/` and re-run or adapt the script to regenerate `img/`. It was written this way because this machine has no Python/ImageMagick available; `System.Drawing` also can't encode `.webp`, so unlike the reference `drsagarkolhe.com` build, images here are `.jpg` only (no `.webp` sibling) — a minor, non-blocking deviation worth revisiting if a webp encoder becomes available.
 
 - Portraits/content photos: resize to their real display width before saving; keep under ~150KB each (hero portrait is 800×1000 ≈ 58KB; gallery photos are 1000×1333 ≈ 120-148KB).
-- Open Graph image: exactly 1200×630px, under ~300KB (currently ≈100KB).
+- Open Graph image: exactly 1200×630px, under ~300KB (currently ≈70KB) — composed from the hero portrait (not cropped from a gallery photo) so the link-preview thumbnail actually shows Dr. Pawaskar, not an operating-room shot.
 - Always set explicit `width`/`height` attributes on new `<img>` tags, and add `loading="lazy"` for anything below the fold (already done for the gallery images).
 
 ## Analytics setup (Google Search Console + GA4)

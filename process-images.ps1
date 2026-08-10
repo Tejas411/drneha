@@ -58,13 +58,40 @@ foreach ($pair in @(@{src="assets/drneha-operating-gallery1.jpg"; out="img/galle
     $s.Dispose(); $r.Dispose()
 }
 
-# ---- OG image: crop gallery1 to 1200x630 ----
-$ogSrc = [System.Drawing.Image]::FromFile((Resolve-Path "assets/drneha-operating-gallery1.jpg").Path)
-$ogCropped = New-CenterCrop -src $ogSrc -targetRatio (1200.0/630.0)
-$ogFinal = Resize-Image -src $ogCropped -targetW 1200
-Save-Jpeg -img $ogFinal -path "img/og-image.jpg" -quality 82
-Write-Output "og-image.jpg: $($ogFinal.Width) x $($ogFinal.Height)"
-$ogSrc.Dispose(); $ogCropped.Dispose(); $ogFinal.Dispose()
+# ---- OG image: brand card composed from the hero portrait (not a gallery photo) ----
+# 1200x630, gradient background matching the site's hero section, portrait bled to
+# the right edge (4:5 ratio, full canvas height), name + tagline on the left.
+$ogCanvas = New-Object System.Drawing.Bitmap(1200, 630)
+$og = [System.Drawing.Graphics]::FromImage($ogCanvas)
+$og.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+$og.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
+$og.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+
+$brand100 = [System.Drawing.ColorTranslator]::FromHtml("#e7f1fa")
+$white = [System.Drawing.Color]::White
+$gradRect = New-Object System.Drawing.Rectangle(0, 0, 1200, 630)
+$gradBrush = New-Object System.Drawing.Drawing2D.LinearGradientBrush($gradRect, $brand100, $white, 45.0)
+$og.FillRectangle($gradBrush, $gradRect)
+
+$ogPortraitSrc = [System.Drawing.Image]::FromFile((Resolve-Path "img/hero-portrait.jpg").Path)
+$ogPortrait = Resize-Image -src $ogPortraitSrc -targetW 504
+$og.DrawImage($ogPortrait, 1200 - $ogPortrait.Width, 0, $ogPortrait.Width, $ogPortrait.Height)
+$ogPortraitSrc.Dispose(); $ogPortrait.Dispose()
+
+$brand900 = [System.Drawing.ColorTranslator]::FromHtml("#0c2a4a")
+$accent600 = [System.Drawing.ColorTranslator]::FromHtml("#e8623f")
+$textMuted = [System.Drawing.ColorTranslator]::FromHtml("#5b6472")
+$nameFont = New-Object System.Drawing.Font("Arial", 56, [System.Drawing.FontStyle]::Bold)
+$taglineFont = New-Object System.Drawing.Font("Arial", 26, [System.Drawing.FontStyle]::Bold)
+$locFont = New-Object System.Drawing.Font("Arial", 22, [System.Drawing.FontStyle]::Regular)
+$og.DrawString("Dr. Neha Pawaskar", $nameFont, (New-Object System.Drawing.SolidBrush($brand900)), 60, 220)
+$og.DrawString("Ophthalmologist & Cataract Surgeon", $taglineFont, (New-Object System.Drawing.SolidBrush($accent600)), 60, 300)
+$og.DrawString("Lanja & Kudal, Maharashtra", $locFont, (New-Object System.Drawing.SolidBrush($textMuted)), 60, 345)
+
+$og.Dispose()
+Save-Jpeg -img $ogCanvas -path "img/og-image.jpg" -quality 88
+Write-Output "og-image.jpg: $($ogCanvas.Width) x $($ogCanvas.Height)"
+$ogCanvas.Dispose()
 
 # ---- App icons: brand-color circle with "N" monogram ----
 function New-MonogramIcon {
