@@ -81,12 +81,25 @@ $ogPortraitSrc.Dispose(); $ogPortrait.Dispose()
 $brand900 = [System.Drawing.ColorTranslator]::FromHtml("#0c2a4a")
 $accent600 = [System.Drawing.ColorTranslator]::FromHtml("#e8623f")
 $textMuted = [System.Drawing.ColorTranslator]::FromHtml("#5b6472")
-$nameFont = New-Object System.Drawing.Font("Arial", 56, [System.Drawing.FontStyle]::Bold)
+
+# Left text column is 696px wide (1200 - 504px portrait) minus 60px left padding
+# and a 30px safety gap before the portrait edge -- shrink the name font until it
+# actually fits that space instead of a fixed size that can overlap the photo.
+$maxTextWidth = 606
+$nameText = "Dr. Neha Pawaskar"
+$nameSize = 56
+do {
+    $nameFont = New-Object System.Drawing.Font("Arial", $nameSize, [System.Drawing.FontStyle]::Bold)
+    $nameWidth = $og.MeasureString($nameText, $nameFont).Width
+    if ($nameWidth -gt $maxTextWidth) { $nameSize -= 2 }
+} while ($nameWidth -gt $maxTextWidth -and $nameSize -gt 20)
+Write-Output "og-image name font size: $nameSize (width $([math]::Round($nameWidth)))"
+
 $taglineFont = New-Object System.Drawing.Font("Arial", 26, [System.Drawing.FontStyle]::Bold)
 $locFont = New-Object System.Drawing.Font("Arial", 22, [System.Drawing.FontStyle]::Regular)
-$og.DrawString("Dr. Neha Pawaskar", $nameFont, (New-Object System.Drawing.SolidBrush($brand900)), 60, 220)
+$og.DrawString($nameText, $nameFont, (New-Object System.Drawing.SolidBrush($brand900)), 60, 220)
 $og.DrawString("Ophthalmologist & Cataract Surgeon", $taglineFont, (New-Object System.Drawing.SolidBrush($accent600)), 60, 300)
-$og.DrawString("Lanja & Kudal, Maharashtra", $locFont, (New-Object System.Drawing.SolidBrush($textMuted)), 60, 345)
+$og.DrawString("Sindhudurg District, Maharashtra", $locFont, (New-Object System.Drawing.SolidBrush($textMuted)), 60, 345)
 
 $og.Dispose()
 Save-Jpeg -img $ogCanvas -path "img/og-image.jpg" -quality 88
