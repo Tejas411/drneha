@@ -99,7 +99,7 @@ $taglineFont = New-Object System.Drawing.Font("Arial", 26, [System.Drawing.FontS
 $locFont = New-Object System.Drawing.Font("Arial", 22, [System.Drawing.FontStyle]::Regular)
 $og.DrawString($nameText, $nameFont, (New-Object System.Drawing.SolidBrush($brand900)), 60, 220)
 $og.DrawString("Ophthalmologist & Cataract Surgeon", $taglineFont, (New-Object System.Drawing.SolidBrush($accent600)), 60, 300)
-$og.DrawString("Sindhudurg District, Maharashtra", $locFont, (New-Object System.Drawing.SolidBrush($textMuted)), 60, 345)
+$og.DrawString("Sindhudurg, Maharashtra", $locFont, (New-Object System.Drawing.SolidBrush($textMuted)), 60, 345)
 
 $og.Dispose()
 Save-Jpeg -img $ogCanvas -path "img/og-image.jpg" -quality 88
