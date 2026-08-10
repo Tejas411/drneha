@@ -394,6 +394,14 @@ button {
   margin-bottom: var(--space-2);
 }
 
+.hero__h1-sub {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: var(--fw-medium);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
 .hero__credentials {
   color: var(--color-text-muted);
   font-weight: var(--fw-medium);
@@ -914,6 +922,13 @@ button {
   .section { padding-block: var(--space-6); }
 
   .hero { padding-block: var(--space-4) var(--space-5); }
+
+  /* .hero__grid's gap (var(--space-8), 64px) is sized for the desktop
+     side-by-side layout. On mobile the grid collapses to a single stacked
+     column, so that same gap shows up as a large vertical gap between the
+     photo and the content block below it — zero it out and let
+     .hero__portrait-wrap's own margin-bottom control the spacing instead. */
+  .hero__grid { gap: 0; }
 
   .hero__portrait-wrap {
     order: 1;
