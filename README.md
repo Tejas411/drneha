@@ -44,6 +44,14 @@ To keep the site fast, **manually resize and compress every image before adding 
 
 - Portraits/content photos: resize to their real display width before saving; keep under ~150KB each (hero portrait is 800×1000 ≈ 58KB; gallery photos are 1000×1333 ≈ 120-148KB).
 - Open Graph image: exactly 1200×630px, under ~300KB (currently ≈70KB) — composed from the hero portrait (not cropped from a gallery photo) so the link-preview thumbnail actually shows Dr. Pawaskar, not an operating-room shot.
+
+### If the WhatsApp/Facebook link-preview thumbnail looks stale after updating `img/og-image.jpg`
+
+WhatsApp and Facebook cache the `og:image` **per URL**, not per file — so replacing the image on disk doesn't make already-cached shares update, sometimes for days. The `og:image`/`twitter:image` tags in `index.html` use a `?v=2` cache-busting query string for exactly this reason:
+
+- **Whenever `img/og-image.jpg` changes, bump the `?v=` number in both the `og:image` and `twitter:image` `<meta>` tags** in `index.html` — a new URL forces a fresh fetch instead of hitting the stale cache.
+- To force an immediate re-scrape of the current URL (helps WhatsApp too, since it shares crawler infrastructure with Facebook in many cases): paste the page URL into [Facebook's Sharing Debugger](https://developers.facebook.com/tools/debug/) and click "Scrape Again".
+- There's no public self-serve tool to force WhatsApp specifically to refresh — if the debugger doesn't help, it typically clears on its own within a few days.
 - Always set explicit `width`/`height` attributes on new `<img>` tags, and add `loading="lazy"` for anything below the fold (already done for the gallery images).
 
 ## Analytics setup (Google Search Console + GA4)
