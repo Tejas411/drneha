@@ -1,0 +1,17 @@
+# Dr. Neha Pawaskar - Consultant Ophthalmologist & Cataract (Phaco) Surgeon
+
+> Dr. Neha Pawaskar (MBBS, MS, FSEH - Advanced Phaco Surgery) is a consultant ophthalmologist and cataract (phaco) surgery specialist in Sindhudurg district, Maharashtra, India, with successful surgical experience across 15,000+ eyes and prior service as Senior Consultant at Agarwal Eye Hospital, Chennai. She consults at four clinics: Om Kartavya Sadhana Hospital, Kudal; Gurukrupa Hospital, Kankavli; Redkar Hospital, Malvan; and Dr. Neha Pawaskar Clinic, Banda. Appointments are booked by phone or WhatsApp on +91 7387013245; no referral is needed.
+
+Conditions treated: cataract (phaco surgery), diabetic eye disease, glaucoma, squint in children, eye injuries, watery eye / blocked tear duct, plus computerized eye checkups and contact lens fitting. Consultations in Marathi, Malvani, Hindi and English. Clinic timings are not published, so patients should call ahead to confirm.
+
+## Pages
+
+- [Homepage (Markdown)](https://drnehapawaskar.com/index.md): the full homepage as Markdown: profile, services, all four clinics with phone numbers and directions, patient feedback, and FAQ
+- [About](https://drnehapawaskar.com/about): background, education and training, languages
+- [Contact & appointments](https://drnehapawaskar.com/contact): phone, WhatsApp, clinic addresses and directions
+- [Terms of use & privacy](https://drnehapawaskar.com/terms): medical disclaimer, privacy and content-use terms
+
+## Optional
+
+- [Homepage (HTML)](https://drnehapawaskar.com/): includes schema.org JSON-LD (Physician, MedicalClinic, FAQPage)
+- [Sitemap](https://drnehapawaskar.com/sitemap.xml)

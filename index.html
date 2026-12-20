@@ -33,25 +33,62 @@
      Replace the content value below, then see README.md "Analytics setup" section. -->
 <meta name="google-site-verification" content="REPLACE_WITH_YOUR_SEARCH_CONSOLE_CODE">
 
+<!-- Agent-readable versions of this page (see llms.txt, index.md, .htaccess). -->
+<link rel="alternate" type="text/markdown" href="/index.md" title="Markdown version">
+<link rel="describedby" type="text/plain" href="/llms.txt" title="llms.txt">
+
 <link rel="stylesheet" href="css/style.css">
 
-<!-- Structured data: one Physician + four MedicalClinic locations, cross-linked.
+<!-- Structured data: one Physician (also typed LocalBusiness) + four MedicalClinic locations, cross-linked.
      Validate after editing at https://search.google.com/test/rich-results -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Physician",
+      "@type": ["Physician", "LocalBusiness"],
       "@id": "https://drnehapawaskar.com/#physician",
       "name": "Dr. Neha Pawaskar",
+      "description": "Consultant ophthalmologist and cataract (phaco) surgery specialist (MBBS, MS, FSEH - Advanced Phaco Surgery) with 15,000+ eye surgeries, consulting in Kudal, Kankavli, Malvan and Banda, Sindhudurg district, Maharashtra.",
       "jobTitle": "Consultant Ophthalmologist",
       "medicalSpecialty": "Ophthalmic",
       "image": "https://drnehapawaskar.com/img/hero-portrait.jpg",
+      "logo": "https://drnehapawaskar.com/img/icon-512.png",
       "url": "https://drnehapawaskar.com/",
+      "sameAs": [
+        "https://www.google.com/maps?cid=6628311519856736568"
+      ],
       "telephone": "+91-7387013245",
-      "knowsLanguage": ["Marathi", "Malvani", "Hindi", "English"],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Kudal",
+        "addressRegion": "Maharashtra",
+        "postalCode": "416520",
+        "addressCountry": "IN"
+      },
       "areaServed": { "@type": "AdministrativeArea", "name": "Sindhudurg district" },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "appointments",
+        "telephone": "+91-7387013245",
+        "availableLanguage": ["Marathi", "Malvani", "Hindi", "English"]
+      },
+      "knowsLanguage": ["Marathi", "Malvani", "Hindi", "English"],
+      "hasCredential": [
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "M.B.B.S. (Nair Hospital, Mumbai)" },
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "M.S. (MVP Medical College & Hospital, Nashik)" },
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "fellowship", "name": "FSEH - Advanced Phaco Surgery (Shankara Eye Hospital, Coimbatore)" }
+      ],
+      "availableService": [
+        { "@type": "MedicalProcedure", "name": "Cataract (Phaco) Surgery", "description": "Advanced, small-incision phacoemulsification surgery for cataract (motibindu) with an intraocular lens (IOL) implant.", "url": "https://drnehapawaskar.com/#service-cataract-phaco-surgery" },
+        { "@type": "MedicalProcedure", "name": "Diabetic Eye Checkup", "description": "Screening and monitoring for diabetes-related eye complications, including diabetic retinopathy.", "url": "https://drnehapawaskar.com/#service-diabetic-eye-checkup" },
+        { "@type": "MedicalProcedure", "name": "Glaucoma Diagnosis & Surgery", "description": "Diagnosis and surgical management of glaucoma, including eye pressure testing.", "url": "https://drnehapawaskar.com/#service-glaucoma" },
+        { "@type": "MedicalProcedure", "name": "Computerized Eye Checkup", "description": "Comprehensive computerized vision testing and eye examination, including refraction and eye pressure checks.", "url": "https://drnehapawaskar.com/#service-computerized-eye-checkup" },
+        { "@type": "MedicalTherapy", "name": "Squint Treatment in Children", "description": "Diagnosis and treatment of squint (crossed eyes) in children to guard against lazy eye (amblyopia).", "url": "https://drnehapawaskar.com/#service-squint-children" },
+        { "@type": "MedicalTherapy", "name": "Eye Injury Treatment", "description": "Assessment and treatment of eye injuries, including foreign body, chemical, and accidental injuries.", "url": "https://drnehapawaskar.com/#service-eye-injury" },
+        { "@type": "MedicalTherapy", "name": "Watery Eye Treatment", "description": "Treatment for watery eyes and blocked tear duct (epiphora) in adults and children.", "url": "https://drnehapawaskar.com/#service-watery-eye" },
+        { "@type": "MedicalTherapy", "name": "Contact Lens Clinic", "description": "Contact lens fitting and consultation, including guidance on safe lens care.", "url": "https://drnehapawaskar.com/#service-contact-lens" }
+      ],
       "review": {
         "@type": "Review",
         "author": { "@type": "Person", "name": "Manjula T." },
@@ -121,8 +158,11 @@
     },
     {
       "@type": "WebSite",
+      "@id": "https://drnehapawaskar.com/#website",
       "name": "Dr. Neha Pawaskar",
-      "url": "https://drnehapawaskar.com/"
+      "url": "https://drnehapawaskar.com/",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://drnehapawaskar.com/#physician" }
     },
     {
       "@type": "FAQPage",
@@ -197,14 +237,14 @@
 }
 </script>
 
-<!-- Google Analytics 4 (gtag.js). Replace G-XXXXXXXXXX in BOTH places below with your
-     real Measurement ID once you create a GA4 property — see README.md "Analytics setup". -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<!-- Google Analytics 4 (gtag.js), property for drnehapawaskar.com. The Measurement ID
+     appears twice below and in every .html file - see README.md "Analytics setup". -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-15GHFZD23F"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-XXXXXXXXXX');
+  gtag('config', 'G-15GHFZD23F');
 </script>
 </head>
 <body>
@@ -737,6 +777,11 @@
 
     <div class="footer__bottom">
       <span>&copy; <span id="year">2026</span> Dr. Neha Pawaskar. All rights reserved.</span>
+      <nav class="footer__links" aria-label="Site information">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/terms">Terms &amp; Privacy</a>
+      </nav>
     </div>
   </div>
 </footer>
@@ -752,5 +797,7 @@
 </div>
 
 <script src="js/main.js"></script>
+<!-- WebMCP tools for in-browser AI agents; reads the JSON-LD above, no-ops elsewhere. -->
+<script src="js/webmcp.js"></script>
 </body>
 </html>
