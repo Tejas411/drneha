@@ -161,9 +161,10 @@ Set up to pass Hostinger's agent readiness scan (baseline 65/100 before these ch
 
 GA4 (`gtag.js`) is live with Measurement ID `G-15GHFZD23F` (Dr. Neha's own property -
 not drsagar's `G-115DKGYJL8`; don't mix them). The GA snippet is copied into every
-`.html` file, so a new page needs it too. Search Console verification still has a
-placeholder (`REPLACE_WITH_YOUR_SEARCH_CONSOLE_CODE`, `index.html` only) - don't remove
-it; it's intentional until a human completes setup (see README.md "Analytics setup").
+`.html` file, so a new page needs it too. Search Console: `https://drnehapawaskar.com/`
+is a verified URL-prefix property (verified via Google Analytics, with the
+`google-site-verification` meta tag in `index.html` as a backup method; sitemap
+submitted). Removing both the GA snippet and that meta tag would lose verification.
 
 ## Duplication points - edit everywhere or not at all
 

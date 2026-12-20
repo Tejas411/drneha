@@ -68,9 +68,9 @@ WhatsApp and Facebook cache the `og:image` **per URL**, not per file - so replac
 
 ## Analytics setup (Google Search Console + GA4)
 
-**GA4 is live** with Measurement ID `G-15GHFZD23F` (in every `.html` file). Search Console still has a placeholder - step 1 below is still to do.
+Both are live.
 
-1. **Search Console**: go to [search.google.com/search-console](https://search.google.com/search-console), add `drnehapawaskar.com` as a property, choose the "HTML tag" verification method, and copy the code it gives you into the `<meta name="google-site-verification" content="...">` tag near the top of `<head>` in `index.html`. Then submit `sitemap.xml` from within Search Console.
+1. **Search Console** (done): `https://drnehapawaskar.com/` is a verified URL-prefix property, verified through Google Analytics, with the HTML-tag method (`<meta name="google-site-verification">` near the top of `<head>` in `index.html`) as a backup. Don't remove either the GA snippet or that meta tag. `sitemap.xml` was submitted on 20 Dec 2026.
 2. **GA4** (done): the Measurement ID `G-15GHFZD23F` appears in **both** places near the bottom of `<head>` (the `<script src=...>` URL and the `gtag('config', ...)` call), in **every** `.html` file: `index.html`, `about.html`, `contact.html` and `terms.html`. If the property ever changes, replace it in all eight places, and copy the snippet into any new page.
 3. Every Call/WhatsApp button click across the site (header, hero, locations, footer, mobile sticky bar, about/contact pages) automatically reports a `contact_click` GA4 event with which method and which section it came from.
 
